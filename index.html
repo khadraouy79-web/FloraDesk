@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="./script.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>FloraDesk</title>
+</head>
+<body>
+
+    <header class="flex justify-between bg-green-600 ">
+       
+        <img src="img/Logo.png" alt="FloraDesk" class="block h-auto w-32 md:w-40">
+        <button class="pr-4">profile</button>
+
+        
+
+    </header>
+
+
+    <main class="bg-green-100">
+        <div class="flex justify-between p-4">
+        <h1 class=" pl-2 text-green-800 p-2 text-xl font-bold">Tableau de bord</h1>
+        <button id="ajoutButton" class="bg-green-500 rounded-xl text-white text-lg font-bold pr-4">+ ajouter une plante</button>
+        </div>
+
+      
+       
+        <div id="bordCard" class="grid grid-cols-3 gap-4  justify-center m-4">
+            <div id="refrence" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex">
+                <img src="img/Leaf Logo.png" class="block h-auto w-24 md:w-16">
+                <h3 class="pl-4">Références</h3>
+            </div>
+            <div id="stock" class="bg-green-100 border-2 border-gray-500 rounded-lg  text-green-900 text-xl font-bold flex">
+                <img src="img/unités Logo.png" class="block h-auto w-16 md:w-16">
+                <h3 class="pl-4">Unités en stock</h3>
+            </div>
+            <div id="valeur" class="bg-green-100 border-2 border-gray-500 rounded-lg  text-green-900 text-xl font-bold flex">
+                <img src="img/Stock logo.png" class="block h-auto w-16 md:w-16">
+                <h3 class="pl-4">Valeur du stock</h3>
+            </div>
+        </div>    
+          
+        
+
+         <section class="flex justify-center justify-between m-4 bg-green-200 rounded-lg ">
+            <img src="img/soleil.png" alt="logo" class="w-16 h-16">
+            <select name="select" id="villeSelect">
+                <option value="">safi</option>
+            </select>
+            <div id="météo">test1</div>
+            <div id="vent">test2</div>
+            <div id="pluie">trest3</div>
+
+         </section>
+
+        <section class="flex justify-between m-4">
+         <h3 class="text-green-800 p-2 text-xl font-bold">Inventaire des plantes</h3>
+         <input type="search" placeholder="Nom commun ou scientifique">
+         <select>
+            <option value="">Toutes les catégories</option>
+         </select>
+
+         <select name="" id="">
+            <option value="">Nom (A-Z)</option>
+         </select>
+        </section>
+
+        <section
+         id="cardsContainer"
+         class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6 w-full min-w-0 flex-1">
+        </section>
+
+        
+        
+        
+
+
+    </main>
+
+    <footer>
+
+    </footer>
+    
+</body>
+</html>
