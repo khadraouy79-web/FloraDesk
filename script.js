@@ -7,6 +7,7 @@ fetchFloraDesk()
   const container = document.querySelector("#cardsContainer");
   const searshBar = document.getElementById("searshBar");
   const selectCategorie = document.getElementById("categories");
+  const sourt = document.getElementById("sourt")
   const plants = data.plants
 
    function displayPlants(plants) {
@@ -22,6 +23,10 @@ fetchFloraDesk()
 
     const modDelet = document.createElement("article")
     info.className = "flex items-center justify-between gap-2 p-2";
+
+    const deletetAll = document.createElement("article")
+    info.className = "flex items-center justify-between gap-2 p-2";
+
 
     const image = document.createElement("img");    
     image.src = plant.image;
@@ -62,13 +67,23 @@ fetchFloraDesk()
 
     const deletet = document.createElement("button");
     deletet.textContent = "Deletet"
-    deletet.className = "text-green-900 italic m-2"
+    deletet.className = "text-red-600 italic m-2 border-2 rounded-xl inline-flex"
+
+    const deleteIcon = document.createElement("img");
+    deleteIcon.src = "img/delete.png"
+    deleteIcon.alt = ""
+    deleteIcon.className = "w-6 h-6"
+
+    
+
 
 
 
     card.append(image, titel, sName, category, exposition, watering, info, modDelet);
     info.append(quantity, price)
-    modDelet.append(modifay, deletet)
+    modDelet.append(modifay, deletetAll)
+    deletet.append(deleteIcon);
+    deletetAll.append(deletet);
 
     container.append(card);
 
@@ -83,12 +98,6 @@ fetchFloraDesk()
 
    
     //totales
-
-
-
-
-
-
 
 
 
@@ -140,13 +149,35 @@ fetchFloraDesk()
 
 
 
-    selectCategorie.addEventListener("click" , () => {
+    selectCategorie.addEventListener("change" , () => {
+        const categorie = selectCategorie.value;
+
         const results = plants.filter(plant => {
-            return plant.value.toLowerCase().includes(Aromatique);
+            return  categorie === "" || plant.category === categorie ;
             
         });
         displayPlants(results);
     })
+
+
+
+
+    
+     sourt.addEventListener("change" , () => {
+        const names =  sourt.value;
+
+        const results = plants.filter(plant => {
+            return  categorie === "" || plant.name.sourt() ;
+            
+        });
+        displayPlants(results);
+
+
+        
+    })
+
+
+
 
 
 
