@@ -5,6 +5,9 @@ fetchFloraDesk()
   .then(data => {
      if (data === null) return;
   const container = document.querySelector("#cardsContainer");
+  const searshBar = document.getElementById("searshBar");
+  const selectCategorie = document.getElementById("categories");
+  const plants = data.plants
 
    function displayPlants(plants) {
     container.innerHTML="";
@@ -12,7 +15,13 @@ fetchFloraDesk()
     plants.forEach(plant => {
 
     const card = document.createElement("article");
-    card.className = "card movie-card bg-black/70 text-white rounded-xl overflow-hidden hover:bg-gray-700 transition-transform duration-300 hover:scale-105 cursor-pointer";
+    card.className = "card movie-card bg-green-300 text-white rounded-xl overflow-hidden hover:bg-green-600 transition-transform duration-300 hover:scale-105 cursor-pointer m-4 border-2 border-solid";
+
+    const info = document.createElement("article")
+    info.className = "flex items-center justify-between gap-2 p-2";
+
+    const modDelet = document.createElement("article")
+    info.className = "flex items-center justify-between gap-2 p-2";
 
     const image = document.createElement("img");    
     image.src = plant.image;
@@ -21,10 +30,45 @@ fetchFloraDesk()
 
     const titel = document.createElement("div");
     titel.textContent = plant.name
-    titel.className = "font-bold"
+    titel.className = "text-green-900 font-bold m-2"
+
+    const sName = document.createElement("div");
+    sName.textContent = plant.scientificName
+    sName.className = "text-green-900 italic m-2"
+
+    const category = document.createElement("div");
+    category.textContent = plant.category
+    category.className = "text-green-900 italic m-2"
+
+    const exposition = document.createElement("div");
+    exposition.textContent = plant.exposition
+    exposition.className = "text-green-900 italic m-2"
+
+    const watering = document.createElement("div");
+    watering.textContent = plant.watering
+    watering.className = "text-green-900 italic m-2"
+
+    const quantity = document.createElement("div");
+    quantity.textContent = plant.quantity
+    quantity.className = "text-green-900 italic m-2"
+
+    const price = document.createElement("div");
+    price.textContent = plant.price
+    price.className = "text-green-900 italic m-2"
+
+    const modifay = document.createElement("button");
+    modifay.textContent = "Modifier"
+    modifay.className = "text-green-900 italic m-2 border-2 rounded-xl"
+
+    const deletet = document.createElement("button");
+    deletet.textContent = "Deletet"
+    deletet.className = "text-green-900 italic m-2"
 
 
-    card.append(image, titel);
+
+    card.append(image, titel, sName, category, exposition, watering, info, modDelet);
+    info.append(quantity, price)
+    modDelet.append(modifay, deletet)
 
     container.append(card);
 
@@ -33,6 +77,82 @@ fetchFloraDesk()
 
     )}
     displayPlants(data.plants);
+
+
+
+
+   
+    //totales
+
+
+
+
+
+
+
+
+
+
+
+  const total = document.getElementById("refrenceNum");
+  const uniTotal = document.getElementById("unitesNum");
+  const valeurTotal = document.getElementById("valeurNum");
+
+  function totalUpdates () {
+     const totalStock = plants.reduce((total, plant) => {
+        return total + Number(plant.quantity);  
+    
+  } ,0); 
+
+    const totalMony = plants.reduce((total, plant) => {
+        return total + Number(plant.price) * Number(plant.quantity);
+    },0);
+
+
+
+
+    total.textContent = plants.length;
+    uniTotal.textContent =  totalStock;
+    valeurTotal.textContent = totalMony.toFixed(2);
+
+   };
+    
+    totalUpdates ();
+    
+    
+
+
+    //searsh
+
+    searshBar.addEventListener("input" , () => {
+        
+    const search = searshBar.value.trim().toLowerCase();
+
+    const results = data.plants.filter(plant => {
+      return plant.name.toLowerCase().includes(search);
+    });
+    console.log("test")
+
+    displayPlants(results);
+      });
+
+    //select
+
+
+
+    selectCategorie.addEventListener("click" , () => {
+        const results = plants.filter(plant => {
+            return plant.value.toLowerCase().includes(Aromatique);
+            
+        });
+        displayPlants(results);
+    })
+
+
+
+
+
+
 
 
     });
