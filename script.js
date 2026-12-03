@@ -1,4 +1,5 @@
 import { fetchFloraDesk } from "./api.js";
+import { modifyPlants, plantEditor } from "./modify.js";
 
 fetchFloraDesk()
 
@@ -13,7 +14,9 @@ fetchFloraDesk()
    function displayPlants(plants) {
     container.innerHTML="";
 
+
     plants.forEach(plant => {
+
 
     const card = document.createElement("article");
     card.className = "card movie-card bg-green-300 text-white rounded-xl overflow-hidden hover:bg-green-600 transition-transform duration-300 hover:scale-105 cursor-pointer m-4 border-2 border-solid";
@@ -74,7 +77,12 @@ fetchFloraDesk()
     deleteIcon.alt = ""
     deleteIcon.className = "w-6 h-6"
 
+
+
     
+
+     modifay.addEventListener("click", () => modifyPlants(plant));
+
 
 
 
@@ -164,26 +172,66 @@ fetchFloraDesk()
 
     
      sourt.addEventListener("change" , () => {
-        const names =  sourt.value;
+        const value = sourt.value;      
+        const results = [...plants];
+            if( value === "az"){
+            return  results.sort((a, b) => localeCompare(b.name, "fr"));
+            }
 
-        const results = plants.filter(plant => {
-            return  categorie === "" || plant.name.sourt() ;
+            if ( value === "za"){
+                results.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+            }
+
+            if (value === "prixCroissant"){
+                 results.sort((a, b) => a.price - b.price);
+            }
+
+            if (value === "prixDecroissant"){
+                results.sort((a, b) => b.price - a.price);
+            }
+
+            displayPlants(results);
+
+            
             
         });
-        displayPlants(results);
-
-
         
-    })
 
 
 
+    function refreshCards() {
+      const query = searshBar.value.trim().toLowerCase();
+      const results = plants.filter(plant =>
+        (!selectCategorie.value || plant.category === selectCategorie.value) &&
+        [plant.name, plant.scientificName].some(name => name.toLowerCase().includes(query))
+      );
 
+      displayPlants(results); 
+    
+    }
 
-
-
-
-
-
-
+    searshBar.addEventListener("input", refreshCards);
+    selectCategorie.addEventListener("change", refreshCards);
+    sourt.addEventListener("change", refreshCards);
+    plantEditor(() => {
+      refreshCards();
+      totalUpdates();
     });
+    refreshCards();
+    
+    
+
+
+
+
+  });
+
+
+
+
+
+
+
+
+
+    

@@ -19,7 +19,7 @@
 
     </header>
 
-
+    
     <main class="bg-green-100">
         <div class="flex justify-between p-4">
         <h1 class=" pl-2 text-green-800 p-2 text-xl font-bold">Tableau de bord</h1>
@@ -28,7 +28,7 @@
 
       
        
-        <div id="bordCard" class="grid grid-cols-3 gap-4  justify-center m-4">
+        <div id="bordCard" class="grid grid-cols-3 justify-center gap-4 m-4">
             <div id="refrence" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex">
                 <img src="img/Leaf Logo.png" class="block h-auto w-24 md:w-16">
                 <h3 class="pl-4">Références</h3>
@@ -53,10 +53,12 @@
           
         
 
-         <section class="flex justify-center justify-between m-4 bg-green-200 rounded-xl ">
+         <section id="meteo" class="flex justify-center justify-between m-4 bg-green-200 rounded-xl ">
             <img src="img/soleil.png" alt="logo" class="w-16 h-16">
             <select name="select" id="villeSelect" class="w-auto h-12 mt-2 rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
                 <option value="">safi</option>
+                <option value="">Mohammedia</option>
+                
                 
 
             </select>
@@ -91,24 +93,118 @@
          </select>
 
          <select  id="sourt" class="w-auto rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
-            <option value="">Nom (A-Z)</option>
+            <option value="az">Nom (A-Z)</option>
+            <option value="za">Nom (Z-A)</option>
+            <option value="prixCroissant">prix (croissant)</option>
+            <option value="prixDecroissant">prix (décroissant)</option>
          </select>
         </section>
-
+    <div class="flex">
         <section
          id="cardsContainer"
-         class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-4 w-full min-w-0 flex-1">
+         class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 w-full min-w-0 flex-1">
         </section>
 
-
-        
-
-        
-        
-        
+    
 
 
+
+
+     <aside class=" min-w-0 rounded-2xl border border-zinc-800 bg-green-900 p-3 sm:p-5 mt-4">
+
+        <h2 id="formTitle" class="mb-5 border-l-[6px] border-sky-600 pl-4 text-2xl font-bold">Modifie un plant</h2>
+
+        <form id="plantForm"><fieldset id="plantFields"><table class="gap-4" id="admintabel">
+          <tr class="p-4">
+            <td>
+            <h3 class="text-white text-xl font-bold"> Plant Name</h3>
+            <input id="plantName" required type="text" placeholder="plantName" class="w-full rounded-lg border border-zinc-500 bg-green-600 px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+           <tr class="p-4">
+            <td>
+            <h3 class="text-white text-xl font-bold">Scientific Name</h3>
+            <input id="scientificName"  required type="text" placeholder="eplantCategory" class="w-full rounded-lg border border-zinc-500 bg-green-600 px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+            <h3 class="text-white text-xl font-bold">Plants Category</h3>
+             <select id="plantCategory" required class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            <option value="">Toutes les catégories</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            </td>
+          </tr>
+
+
+           <tr>
+            <td>
+            <h3 class="text-white text-xl font-bold">exposition</h3>
+            <input id="plantExposition" required type="text"  placeholder="plantExposition" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+            <td>
+            <h3 class="text-white text-xl font-bold">watering</h3>
+            <input id="plantWatering" required type="text"  placeholder="plantWatering" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+            <h3 class="text-white text-xl font-bold">quantity</h3>
+            <input id="plantQuantity" required type="number"  placeholder="plantQuantity" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+
+           <tr>
+            <td>
+            <h3 class="text-white text-xl font-bold">price</h3>
+            <input id="plantPrice" required type="number"  placeholder="plantPrice" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>         
+
+
+
+          <tr>
+            <td>
+          <h3 class="text-white text-xl font-bold">URL de l'image</h3>
+            <img id="preview" hidden class="w-20" alt="Aperçu">
+            <input id="plantImage" required type="url" pattern="https?://.+" placeholder="plantImage" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+           </td>
+          </tr>
+
+          
+
+          <tr >
+            <td class="justify-between  flex">
+              <button id="ajoutModify" type="submit" class="bg-sky-600 p-2 text-xl font-bold rounded-xl  hover:bg-red-800 transition-transform duration-150 active:scale-95">Ajouter</button><br>
+              <button id="anuler" type="button" class="bg-gray-600 p-2 text-xl font-bold rounded-xl  hover:bg-gray-800 transition-transform duration-150 active:scale-95">Annuler</button>
+
+            </td>
+          </tr>
+
+        </table></fieldset></form>
+     </aside>
+    </div>
     </main>
+
+        
+
+        
+        
+        
+
+
+    
 
     <footer>
         
