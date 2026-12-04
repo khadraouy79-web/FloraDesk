@@ -10,39 +10,36 @@
 </head>
 <body>
 
-    <header class="flex justify-between bg-green-600 ">
+    <header class="flex w-full justify-between bg-green-600 ">
        
         <img src="img/Logo.png" alt="FloraDesk" class="block h-auto w-32 md:w-40">
-        
-
-        
+              
 
     </header>
-
-    
-    <main class="bg-green-100">
-        <div class="flex justify-between p-4">
-        <h1 class=" pl-2 text-green-800 p-2 text-xl font-bold">Tableau de bord</h1>
-        <button id="ajoutButton" class="bg-green-500 rounded-xl text-white text-lg font-bold pr-4 hover:bg-green-800 transition-transform duration-150 active:scale-95">+ ajouter une plante</button>
+ 
+    <main class="bg-green-100 w-full" >
+        <div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 class=" pl-2 text-green-800 p-2 text-xl font-bold flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">Tableau de bord</h1>
+        <button id="ajoutButton" class="bg-green-500 rounded-xl text-white font-bold w-full px-4 py-2 text-base sm:w-auto sm:text-lg hover:bg-green-800 transition-transform duration-150 active:scale-95">+ ajouter une plante</button>
         </div>
 
       
        
-        <div id="bordCard" class="grid grid-cols-3 justify-center gap-4 m-4">
-            <div id="refrence" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex">
-                <img src="img/Leaf Logo.png" class="block h-auto w-24 md:w-16">
-                <h3 class="pl-4">Références</h3>
+        <div id="bordCard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center gap-4 m-4">
+            <div id="refrence" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex items-center flex-wrap gap-2 text-base lg:text-xl">
+                <img src="img/Leaf Logo.png" class="h-10 w-10 shrink-0 object-contain lg:h-14 lg:w-14">
+                <h3 class="">Références</h3>
                 <div id="refrenceNum" class="pl-4">
                 </div>
             </div>
-            <div id="stock" class="bg-green-100 border-2 border-gray-500 rounded-lg  text-green-900 text-xl font-bold flex">
+            <div id="stock" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex items-center flex-wrap gap-2 text-base lg:text-xl">
                 <img src="img/unités Logo.png" class="block h-auto w-16 md:w-16">
                 <h3 class="pl-4">Unités en stock</h3>
                 <div id="unitesNum" class="pl-4">
 
                 </div>
             </div>
-            <div id="valeur" class="bg-green-100 border-2 border-gray-500 rounded-lg  text-green-900 text-xl font-bold flex">
+            <div id="valeur" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex items-center flex-wrap gap-2 text-base lg:text-xl">
                 <img src="img/Stock logo.png" class="block h-auto w-16 md:w-16">
                 <h3 class="pl-4">Valeur du stock</h3>
                 <div id="valeurNum" class="pl-4">
@@ -105,10 +102,10 @@
 
          </section>
 
-        <section class="flex justify-between m-4">
+        <section class="m-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4 lg:items-center">
          <h3 class="text-green-800 p-2 text-xl font-bold">Inventaire des plantes</h3>
-         <input type="search" id="searshBar" placeholder="Nom commun ou scientifique" class="w-auto rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
-         <select id="categories" class="w-auto rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
+         <input type="search" id="searshBar" placeholder="Nom commun ou scientifique" class="w-full min-w-0 rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
+         <select id="categories" class="w-full min-w-0 rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
             <option value="">Toutes les catégories</option>
             <option value="Aromatique">Aromatique</option>
             <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -117,7 +114,7 @@
             <option value="Plante ornementale">Plante ornementale</option>
          </select>
 
-         <select  id="sourt" class="w-auto rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
+         <select  id="sourt" class="w-full min-w-0 rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
             <option value="az">Nom (A-Z)</option>
             <option value="za">Nom (Z-A)</option>
             <option value="prixCroissant">prix (croissant)</option>
@@ -133,13 +130,10 @@
     
 
 
-
-
-     <aside class="hidden rounded-2xl border border-zinc-800 bg-green-900 p-3 sm:p-5 mt-4 sticky top-20 self-start max-h-[calc(100dvh-6rem)] overflow-y-auto">
-
+     <aside class="hidden rounded-2xl border border-zinc-800 bg-green-900 p-3 sm:p-5 mt-4 h-[calc(100dvh-6rem)] overflow-y-auto w-full lg:order-last lg:sticky lg:top-20 lg:w-72 lg:shrink-0 lg:self-start lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
         <h2 id="formTitle" class="mb-5 border-l-[6px] border-sky-600 pl-4 text-2xl font-bold">Modifie un plant</h2>
 
-        <form id="plantForm"><fieldset id="plantFields"><table class="gap-4" id="admintabel">
+        <form id="plantForm"><fieldset id="plantFields"><table class="w-full table-fixed" id="admintabel">
           <tr class="p-4">
             <td>
             <h3 class="text-white text-xl font-bold"> Plant Name</h3>
@@ -223,7 +217,7 @@
      </aside>
     </div>
 
-  <dialog id="ajoutPopup" class="m-auto w-96 rounded-xl p-5 backdrop:bg-black/50">
+  <dialog id="ajoutPopup" class="m-auto w-11/12 max-w-sm max-h-[90dvh] overflow-y-auto rounded-xl p-5 backdrop:bg-black/50">
   <h2 class="mb-4 text-xl font-bold">Ajouter une plante</h2>
 
   <form id="ajoutForm" class="grid gap-3">
@@ -256,17 +250,11 @@
   </dialog>
 
     </main>
+ 
 
-        
+    <footer >
 
-        
-        
-        
-
-
-    
-
-    <footer>
+        <p class=" text-gray-600 text-center">FloraDesk — Gestion de Pépinière & Météo Agricole</p>
         
 
     </footer>

@@ -78,11 +78,11 @@ fetchFloraDesk()
 
     const modifay = document.createElement("button");
     modifay.textContent = "Modifier"
-    modifay.className = "m-1 rounded-lg border border-green-700 bg-green-600 px-2 py-1 text-sm font-bold text-white hover:bg-green-800 sm:px-3"
+    modifay.className = "m-1 rounded-lg border border-green-700 bg-green-600 px-2 py-1 text-sm font-bold text-white hover:bg-green-800 transition-transform duration-150 active:scale-95 sm:px-3"
 
     const deletet = document.createElement("button");
     deletet.textContent = "Deletet"
-    deletet.className = "m-1 rounded-lg border border-red-700 bg-red-600 px-2 py-1 text-sm font-bold text-white hover:bg-red-800 sm:px-3"
+    deletet.className = "m-1 rounded-lg border border-red-700 bg-red-600 px-2 py-1 text-sm font-bold text-white hover:bg-red-800 transition-transform duration-150 active:scale-95 sm:px-3"
    
     
 
@@ -90,8 +90,8 @@ fetchFloraDesk()
      deletet.addEventListener("click", () => {
      if (!confirm(`Supprimer « ${plant.name} » ?`)) return;
 
-    const index = data.plants.findIndex(item => item.id === plant.id);
-    if (index === -1) return;
+     const index = data.plants.findIndex(item => item.id === plant.id);
+     if (index === -1) return;
 
     data.plants.splice(index, 1);
     savePlants(plants);
@@ -186,7 +186,7 @@ fetchFloraDesk()
         const value = sourt.value;      
         const results = [...plants];
             if( value === "az"){
-                results.sort((a, b) => localeCompare(b.name, "fr"));
+                results.sort((a, b) => a.name.localeCompare(b.name, "fr"));
             }
 
             if ( value === "za"){
