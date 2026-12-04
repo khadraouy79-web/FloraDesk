@@ -13,7 +13,7 @@
     <header class="flex justify-between bg-green-600 ">
        
         <img src="img/Logo.png" alt="FloraDesk" class="block h-auto w-32 md:w-40">
-        <button class="pr-4">profile</button>
+        
 
         
 
@@ -23,7 +23,7 @@
     <main class="bg-green-100">
         <div class="flex justify-between p-4">
         <h1 class=" pl-2 text-green-800 p-2 text-xl font-bold">Tableau de bord</h1>
-        <button id="ajoutButton" class="bg-green-500 rounded-xl text-white text-lg font-bold pr-4">+ ajouter une plante</button>
+        <button id="ajoutButton" class="bg-green-500 rounded-xl text-white text-lg font-bold pr-4 hover:bg-green-800 transition-transform duration-150 active:scale-95">+ ajouter une plante</button>
         </div>
 
       
@@ -53,30 +53,55 @@
           
         
 
-         <section id="meteo" class="flex justify-center justify-between m-4 bg-green-200 rounded-xl ">
-            <img src="img/soleil.png" alt="logo" class="w-16 h-16">
-            <select name="select" id="villeSelect" class="w-auto h-12 mt-2 rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
-                <option value="">safi</option>
-                <option value="">Mohammedia</option>
-                
-                
+    
+    <section id="meteo" class="m-4 space-y-4 rounded-xl bg-green-200 p-4">
+    <div class="flex flex-wrap items-center gap-3">
+    <img src="img/soleil.png" alt="" class="h-12 w-12">
 
-            </select>
-            <div id="temper" class="flex">    
-                <img src="img/celsius.png" alt="logo" class="w-10 h-10 mt-3">
-            </div>
+    <input
+      name="ville"
+      id="villeSearsh"
+      aria-label="Rechercher une ville"
+      placeholder="Rechercher une ville"
+      class="min-w-0 flex-1 rounded-lg border border-green-600 bg-green-100 px-4 py-2"
+    >
 
-            <div id="météo" class="flex">
-                <img src="img/wind.png" alt="logo" class="w-10 h-10 mt-3">
-                
-            </div>
-            <div id="vent" class="flex">
-                <img src="img/drop.png" alt="logo" class="w-10 h-10 mt-3">
-                
-            </div>
-            <div id="pluie">
-                <button>Vérifiez la terre avant d'arroser</button>
-            </div>
+    <span id="loading" role="status"></span>
+    <span id="ville" class="font-bold text-green-900"></span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <div id="temper" class="rounded-lg bg-green-100 p-3">
+      <p class="text-sm text-green-800">Température</p>
+      <div class="flex items-center gap-2">
+        <span id="temperature" class="font-bold"></span>
+      </div>
+    </div>
+
+    <div id="ventCard" class="rounded-lg bg-green-100 p-3">
+      <p class="text-sm text-green-800">Vent</p>
+      <div class="flex items-center gap-2">
+        <span id="vent" class="font-bold"></span>
+        <img src="img/wind.png" alt="" class="h-6 w-6">
+      </div>
+    </div>
+
+    <div class="rounded-lg bg-green-100 p-3">
+      <p class="text-sm text-green-800">Humidité</p>
+      <div class="flex items-center gap-2">
+        <span id="humidity" class="font-bold"></span>
+        <img src="img/drop.png" alt="" class="h-6 w-6">
+      </div>
+    </div>
+
+    <div id="altitudeCard" class="rounded-lg bg-green-100 p-3">
+      <p class="text-sm text-green-800">Altitude</p>
+      <span id="altitude" class="font-bold"></span>
+    </div>
+  </div>
+
+
+</section>
 
          </section>
 
@@ -110,7 +135,7 @@
 
 
 
-     <aside class=" min-w-0 rounded-2xl border border-zinc-800 bg-green-900 p-3 sm:p-5 mt-4">
+     <aside class="hidden rounded-2xl border border-zinc-800 bg-green-900 p-3 sm:p-5 mt-4 sticky top-20 self-start max-h-[calc(100dvh-6rem)] overflow-y-auto">
 
         <h2 id="formTitle" class="mb-5 border-l-[6px] border-sky-600 pl-4 text-2xl font-bold">Modifie un plant</h2>
 
@@ -192,9 +217,44 @@
             </td>
           </tr>
 
-        </table></fieldset></form>
+        </table>
+        </fieldset>
+        </form>
      </aside>
     </div>
+
+  <dialog id="ajoutPopup" class="m-auto w-96 rounded-xl p-5 backdrop:bg-black/50">
+  <h2 class="mb-4 text-xl font-bold">Ajouter une plante</h2>
+
+  <form id="ajoutForm" class="grid gap-3">
+    <input name="name" placeholder="Nom de la plante" required>
+    <input name="scientificName" placeholder="Nom scientifique" required>
+
+    <select name="category" required>
+      <option value="">Choisir une catégorie</option>
+      <option>Aromatique</option>
+      <option>Plante d'intérieur</option>
+      <option>Plante d'extérieur</option>
+      <option>Arbre fruitier</option>
+      <option>Succulente</option>
+      <option>Plante ornementale</option>
+    </select>
+
+    <input name="exposition" placeholder="Exposition" required>
+    <input name="watering" placeholder="Arrosage" required>
+    <input name="quantity" type="number" min="0" placeholder="Quantité" required>
+    <input name="price" type="number" min="0" step="0.01" placeholder="Prix" required>
+    <input name="image" type="url" placeholder="URL de l’image" >
+
+    <div class="flex justify-end gap-3">
+      <button type="button" id="annulerAjout">Annuler</button>
+      <button type="submit" class="rounded bg-green-700 px-4 py-2 text-white">
+        Ajouter
+      </button>
+    </div>
+  </form>
+  </dialog>
+
     </main>
 
         

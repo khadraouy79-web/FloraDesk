@@ -12,6 +12,7 @@ const plantQuantity = document.getElementById("plantQuantity");
 const plantPrice = document.getElementById("plantPrice");
 const plantImage = document.getElementById("plantImage");
 const form = document.getElementById("plantForm");
+const aside = form.closest("aside");
 let selectedPlant = null;
 
 
@@ -19,6 +20,7 @@ let selectedPlant = null;
 
  export function modifyPlants(plant) {
   selectedPlant = plant;
+  aside.classList.remove("hidden");
   plantName.value = plant.name;
   plantScientific.value = plant.scientificName;
   plantCategory.value = plant.category;
@@ -40,11 +42,18 @@ export function plantEditor(onSave) {
     }
 
     resetEdititor();
-    document.getElementById("anuler").addEventListener("click", resetEdititor);
+    document.getElementById("anuler").addEventListener("click",event =>{
+    event.preventDefault();
+    resetEdititor();
+    aside.classList.add("hidden")
+    });
+   
+    
     form.addEventListener("submit", event => {
         event.preventDefault();
         if(!selectedPlant) return;
-        Object.assign(selectedPlant, {
+
+      Object.assign(selectedPlant, {
       name: plantName.value.trim(),
       scientificName: plantScientific.value.trim(),
       category: plantCategory.value,

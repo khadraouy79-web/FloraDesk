@@ -1,5 +1,7 @@
 import { fetchFloraDesk } from "./api.js";
 import { modifyPlants, plantEditor } from "./modify.js";
+import { savePlants, loadPlants } from "./localStorage.js";
+
 
 fetchFloraDesk()
 
@@ -9,6 +11,14 @@ fetchFloraDesk()
   const searshBar = document.getElementById("searshBar");
   const selectCategorie = document.getElementById("categories");
   const sourt = document.getElementById("sourt")
+
+
+  const savedPlants = loadPlants();
+
+  if (savedPlants !== null) {
+  data.plants = savedPlants;
+  }
+
   const plants = data.plants
 
    function displayPlants(plants) {
@@ -19,16 +29,18 @@ fetchFloraDesk()
 
 
     const card = document.createElement("article");
-    card.className = "card movie-card bg-green-300 text-white rounded-xl overflow-hidden hover:bg-green-600 transition-transform duration-300 hover:scale-105 cursor-pointer m-4 border-2 border-solid";
+    card.className = "card movie-card bg-green-300 text-white rounded-xl overflow-hidden hover:bg-green-600 transition-transform duration-300 hover:scale-105 cursor-pointer m-4 border-2 border-solid sm:grid-cols-2 lg:grid-cols-4";
 
     const info = document.createElement("article")
-    info.className = "flex items-center justify-between gap-2 p-2";
+    info.className = "flex items-center justify-between gap-1 p-2 sm:grid-cols-2 lg:grid-cols-4";
 
     const modDelet = document.createElement("article")
-    info.className = "flex items-center justify-between gap-2 p-2";
+    info.className = "flex items-center justify-between gap-1 p-2 mt-auto sm:grid-cols-2 lg:grid-cols-4";
 
-    const deletetAll = document.createElement("article")
-    info.className = "flex items-center justify-between gap-2 p-2";
+    card.classList.add("flex", "flex-col");
+    info.classList.add("mt-auto");
+
+  
 
 
     const image = document.createElement("img");    
@@ -42,56 +54,55 @@ fetchFloraDesk()
 
     const sName = document.createElement("div");
     sName.textContent = plant.scientificName
-    sName.className = "text-green-900 italic m-2"
+    sName.className = "text-green-900 italic m-2 underline"
 
     const category = document.createElement("div");
     category.textContent = plant.category
-    category.className = "text-green-900 italic m-2"
+    category.className = "text-green-900 italic m-2 underline"
 
     const exposition = document.createElement("div");
     exposition.textContent = plant.exposition
-    exposition.className = "text-green-900 italic m-2"
+    exposition.className = "text-green-900 italic m-2 underline"
 
     const watering = document.createElement("div");
     watering.textContent = plant.watering
-    watering.className = "text-green-900 italic m-2"
+    watering.className = "text-green-900 italic m-2 underline"
 
     const quantity = document.createElement("div");
-    quantity.textContent = plant.quantity
+    quantity.textContent = `${plant.quantity} Stock`
     quantity.className = "text-green-900 italic m-2"
 
     const price = document.createElement("div");
-    price.textContent = plant.price
+    price.textContent = `${plant.price} DH`
     price.className = "text-green-900 italic m-2"
 
     const modifay = document.createElement("button");
     modifay.textContent = "Modifier"
-    modifay.className = "text-green-900 italic m-2 border-2 rounded-xl"
+    modifay.className = "m-1 rounded-lg border border-green-700 bg-green-600 px-2 py-1 text-sm font-bold text-white hover:bg-green-800 sm:px-3"
 
     const deletet = document.createElement("button");
     deletet.textContent = "Deletet"
-    deletet.className = "text-red-600 italic m-2 border-2 rounded-xl inline-flex"
-
-    const deleteIcon = document.createElement("img");
-    deleteIcon.src = "img/delete.png"
-    deleteIcon.alt = ""
-    deleteIcon.className = "w-6 h-6"
-
-
-
+    deletet.className = "m-1 rounded-lg border border-red-700 bg-red-600 px-2 py-1 text-sm font-bold text-white hover:bg-red-800 sm:px-3"
+   
     
 
      modifay.addEventListener("click", () => modifyPlants(plant));
+     deletet.addEventListener("click", () => {
+     if (!confirm(`Supprimer « ${plant.name} » ?`)) return;
 
+    const index = data.plants.findIndex(item => item.id === plant.id);
+    if (index === -1) return;
 
-
+    data.plants.splice(index, 1);
+    savePlants(plants);
+    refreshCards();
+    totalUpdates();
+    });
 
 
     card.append(image, titel, sName, category, exposition, watering, info, modDelet);
     info.append(quantity, price)
-    modDelet.append(modifay, deletetAll)
-    deletet.append(deleteIcon);
-    deletetAll.append(deletet);
+    modDelet.append(modifay, deletet)
 
     container.append(card);
 
@@ -175,7 +186,7 @@ fetchFloraDesk()
         const value = sourt.value;      
         const results = [...plants];
             if( value === "az"){
-            return  results.sort((a, b) => localeCompare(b.name, "fr"));
+                results.sort((a, b) => localeCompare(b.name, "fr"));
             }
 
             if ( value === "za"){
@@ -191,6 +202,10 @@ fetchFloraDesk()
             }
 
             displayPlants(results);
+
+
+
+            
 
             
             
@@ -209,29 +224,60 @@ fetchFloraDesk()
       displayPlants(results); 
     
     }
-
-    searshBar.addEventListener("input", refreshCards);
-    selectCategorie.addEventListener("change", refreshCards);
-    sourt.addEventListener("change", refreshCards);
+    
+    
     plantEditor(() => {
+      savePlants(plants);
       refreshCards();
       totalUpdates();
     });
     refreshCards();
+
+
+
+const ajoutButton = document.getElementById("ajoutButton");
+const ajoutPopup = document.getElementById("ajoutPopup");
+const ajoutForm = document.getElementById("ajoutForm");
+const annulerAjout = document.getElementById("annulerAjout");
+
+ajoutButton.addEventListener("click", () => {
+  ajoutForm.reset();
+  ajoutPopup.showModal();
+});
+
+annulerAjout.addEventListener("click", () => {
+  ajoutPopup.close();
+});
+
+ajoutForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const infos = new FormData(ajoutForm);
+
+  const nouvellePlante = {
+    id: crypto.randomUUID(),
+    name: infos.get("name").trim(),
+    scientificName: infos.get("scientificName").trim(),
+    category: infos.get("category"),
+    exposition: infos.get("exposition").trim(),
+    watering: infos.get("watering").trim(),
+    quantity: Number(infos.get("quantity")),
+    price: Number(infos.get("price")),
+    image: infos.get("image").trim()
+  };
+
+  data.plants.push(nouvellePlante);
+  savePlants(plants);
+  refreshCards();
+  totalUpdates();
+  ajoutPopup.close();
+});
+   
     
     
 
 
-
-
-  });
-
-
-
-
-
-
-
-
-
     
+
+
+  });    
